@@ -43,6 +43,7 @@ class PageController extends Controller
             'title' => 'Produk & Layanan - PT Kita Makmur Bahagia',
             'services' => $this->getServices(),
             'products' => $this->getProductCategories(),
+            'clients' => $this->getClients(),
         ];
 
         return view('pages.services', $data);
@@ -135,12 +136,12 @@ class PageController extends Controller
     private function getProductCategories()
     {
         return [
-            ['name' => 'Abrasives', 'icon' => 'sparkles'],
-            ['name' => 'Cutting Tools', 'icon' => 'scissors'],
-            ['name' => 'Hand Tools', 'icon' => 'wrench'],
-            ['name' => 'Power Tools', 'icon' => 'lightning-bolt'],
-            ['name' => 'Safety Equipment', 'icon' => 'shield-check'],
-            ['name' => 'Measuring & Inspection Tools', 'icon' => 'chart-bar'],
+            ['name' => 'Abrasives', 'icon' => 'abrasive.png'],
+            ['name' => 'Cutting Tools', 'icon' => 'cutting-tools.jpeg'],
+            ['name' => 'Hand Tools', 'icon' => 'tools-set.jpeg'],
+            ['name' => 'Power Tools', 'icon' => 'power-tools.jpg'],
+            ['name' => 'Safety Equipment', 'icon' => 'safety.jpeg'],
+            ['name' => 'Measuring & Inspection Tools', 'icon' => 'Measuring & Inspection Tools.jpg'],
         ];
     }
 
@@ -153,20 +154,20 @@ class PageController extends Controller
             ['name' => 'Penta Architecture', 'industry' => 'Desain & Arsitektur', 'logo' => 'logo-penta.jpg'],
             ['name' => 'Jaya CM', 'industry' => 'Manufaktur', 'logo' => 'jayacm.png'],
             ['name' => 'OC Global', 'industry' => 'Perdagangan', 'logo' => 'OCG-logo-light-2.png'],
-            ['name' => 'PT ALPHA BUANA Supplier', 'industry' => 'Perdagangan', 'logo' => 'OCG-logo-light-2.png'],
-            ['name' => 'Asia Petrocom Services', 'industry' => 'Perdagangan', 'logo' => 'OCG-logo-light-2.png'],
-            ['name' => 'PT ALPHA BUANA Supplier', 'industry' => 'Perdagangan', 'logo' => 'OCG-logo-light-2.png'],
-            ['name' => 'PT ALPHA BUANA Supplier', 'industry' => 'Perdagangan', 'logo' => 'OCG-logo-light-2.png'],
-            ['name' => 'PT ALPHA BUANA Supplier', 'industry' => 'Perdagangan', 'logo' => 'OCG-logo-light-2.png'],
-            ['name' => 'PT ALPHA BUANA Supplier', 'industry' => 'Perdagangan', 'logo' => 'OCG-logo-light-2.png'],
-            ['name' => 'PT ALPHA BUANA Supplier', 'industry' => 'Perdagangan', 'logo' => 'OCG-logo-light-2.png'],
-            ['name' => 'PT ALPHA BUANA Supplier', 'industry' => 'Perdagangan', 'logo' => 'OCG-logo-light-2.png'],
-            ['name' => 'PT ALPHA BUANA Supplier', 'industry' => 'Perdagangan', 'logo' => 'OCG-logo-light-2.png'],
-            ['name' => 'PT ALPHA BUANA Supplier', 'industry' => 'Perdagangan', 'logo' => 'OCG-logo-light-2.png'],
-            ['name' => 'PT ALPHA BUANA Supplier', 'industry' => 'Perdagangan', 'logo' => 'OCG-logo-light-2.png'],
-            ['name' => 'PT ALPHA BUANA Supplier', 'industry' => 'Perdagangan', 'logo' => 'OCG-logo-light-2.png'],
-            ['name' => 'PT ALPHA BUANA Supplier', 'industry' => 'Perdagangan', 'logo' => 'OCG-logo-light-2.png'],
-            ['name' => 'PT ALPHA BUANA Supplier', 'industry' => 'Perdagangan', 'logo' => 'OCG-logo-light-2.png'],
+            ['name' => 'PT Alpha Buana Supplies', 'industry' => 'Perdagangan', 'logo' => 'pt-alpha.jpg'],
+            ['name' => 'Asia Petrocom Services', 'industry' => 'Perdagangan', 'logo' => 'aps.png'],
+            ['name' => 'PT Ragam Energi Solusi', 'industry' => 'Perdagangan', 'logo' => 'ragam.png'],
+            ['name' => 'Pandawa Teknik Sintesa', 'industry' => 'Perdagangan', 'logo' => null ],
+            ['name' => 'Tunas Jaya Teknik', 'industry' => 'Perdagangan', 'logo' => 'tunas-jaya-teknik.png'],
+            ['name' => 'Teknikindo', 'industry' => 'Perdagangan', 'logo' => 'teknikindo.png'],
+            ['name' => 'Alphasains Dinamika', 'industry' => 'Perdagangan', 'logo' => 'alphasains-dinamika.png'],
+            ['name' => 'PT Arita Prima Indonesia Tbk', 'industry' => 'Perdagangan', 'logo' => 'arita.png'],
+            ['name' => 'PT Bina Mitra Artha', 'industry' => 'Perdagangan', 'logo' => 'bina-mitra-artha.png'],
+            ['name' => 'Eterna Industrian Automation', 'industry' => 'Perdagangan', 'logo' => 'eterna.png'],
+            ['name' => 'Exspan Petrogas Intranusa', 'industry' => 'Perdagangan', 'logo' => 'epi.png'],
+            ['name' => 'PT Zaen Arya Jaya Kargo', 'industry' => 'Perdagangan', 'logo' => 'zajk.png'],
+            ['name' => 'Sentra Sarana Teknik', 'industry' => 'Perdagangan', 'logo' => 'sentra-sarana-teknik.png'],
+            ['name' => 'Marunda Center Terminal', 'industry' => 'Perdagangan', 'logo' => 'marunda.png'],
         ];
     }
 
@@ -356,4 +357,37 @@ class PageController extends Controller
             ],
         ];
     }
+
+    public function kirimWhatsApp(Request $request)
+    {
+        // 1. Validasi input dari form (sesuaikan nama field-nya)
+        $request->validate([
+            'name'    => 'required|string|max:255',
+            'company' => 'nullable|string|max:255',
+            'email'   => 'required|email',
+            'phone'   => 'required|string',
+            'message' => 'required|string',
+        ]);
+
+        // 2. ATUR NOMOR WHATSAPP ADMIN DI SINI (Gunakan kode negara, misal: 62812xxx)
+        $nomorAdmin = env('WA_ADMIN_NUMBER', '6281234567890'); 
+
+        // 3. Format susunan teks pesan WhatsApp (menggunakan bold (*) dan baris baru (\n))
+        $pesan = "*Permintaan Penawaran - PT Kita Makmur Bahagia*\n";
+        $pesan .= "--------------------------------------------------\n\n";
+        $pesan .= "*Nama Pengirim:* " . $request->name . "\n";
+        $pesan .= "*Perusahaan:* " . ($request->company ?? '-') . "\n";
+        $pesan .= "*Email:* " . $request->email . "\n";
+        $pesan .= "*No. HP/WhatsApp:* " . $request->phone . "\n\n";
+        $pesan .= "*Detail Kebutuhan / Pesan:*\n" . $request->message . "\n\n";
+        $pesan .= "--------------------------------------------------\n";
+        $pesan .= "_Dikirim otomatis melalui Form Website KMB_";
+
+        // 4. Encode text agar aman digunakan di URL browser
+        $urlWhatsApp = "https://api.whatsapp.com/send?phone=" . $nomorAdmin . "&text=" . urlencode($pesan);
+
+        // 5. Alihkan user langsung ke WhatsApp aplikasi / web
+        return redirect()->away($urlWhatsApp);
+    }
+
 }

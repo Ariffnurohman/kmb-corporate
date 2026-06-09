@@ -255,22 +255,12 @@
         <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
             @foreach ($products as $product)
             <div class="bg-white p-6 rounded-2xl border border-slate-200 hover:border-blue-400 hover:shadow-md transition-all text-center group cursor-pointer">
-                <div class="w-10 h-10 mx-auto mb-4 text-slate-400 group-hover:text-blue-600 transition-colors">
-                    <svg class="w-full h-full" fill="currentColor" viewBox="0 0 20 20">
-                        @if ($product['icon'] == 'sparkles')
-                        <path fill-rule="evenodd" d="M9.504 1.132a1 1 0 01.992 0l1.788 1.068a1 1 0 00.82.023l1.88-.382a1 1 0 011.081 1.081l-.382 1.88a1 1 0 00.023.82l1.068 1.788a1 1 0 010 .992l-1.068 1.788a1 1 0 00-.023.82l.382 1.88a1 1 0 01-1.081 1.081l-1.88-.382a1 1 0 00-.82.023l-1.788 1.068a1 1 0 01-.992 0l-1.788-1.068a1 1 0 00-.82-.023l-1.88.382a1 1 0 01-1.081-1.081l.382-1.88a1 1 0 00-.023-.82l-1.068-1.788a1 1 0 010-.992l1.068-1.788a1 1 0 00.023-.82l-.382-1.88a1 1 0 011.081-1.081l1.88.382a1 1 0 00.82-.023l1.788-1.068zM7 10a3 3 0 106 0 3 3 0 00-6 0z" clip-rule="evenodd" />
-                        @elseif ($product['icon'] == 'scissors')
-                        <path fill-rule="evenodd" d="M5.5 2a1 1 0 11-2 0 1 1 0 012 0zM3.172 5.172a4 4 0 015.656 0l2.828-2.828a6 6 0 00-8.484 0l2.828 2.828zm2.828 2.828a4 4 0 015.656 0l2.828-2.828a6 6 0 00-8.484 0l2.828 2.828zm2.828 2.828a4 4 0 015.656 0l2.828-2.828a6 6 0 00-8.484 0l2.828 2.828zm2.828 2.828a4 4 0 015.656 0l2.828-2.828a6 6 0 00-8.484 0l2.828 2.828z" clip-rule="evenodd" />
-                        @elseif ($product['icon'] == 'wrench')
-                        <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0l2.828-2.828a6 6 0 00-8.484 0l2.828 2.828zm2.828 2.828a4 4 0 015.656 0l2.828-2.828a6 6 0 00-8.484 0l2.828 2.828zm2.828 2.828a4 4 0 015.656 0l2.828-2.828a6 6 0 00-8.484 0l2.828 2.828z" clip-rule="evenodd" />
-                        @elseif ($product['icon'] == 'lightning-bolt')
-                        <path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0110 2v5H6a1 1 0 00-.82 1.573l2.211 2.711a1 1 0 11-1.582 1.282l-2.211-2.711A3 3 0 006 7h4v5a1 1 0 001.82.572l2.211-2.711a1 1 0 10-1.582-1.282l-2.211 2.711A1 1 0 0010 12v-5h4a1 1 0 00.82-1.573l-2.211-2.711a1 1 0 111.582-1.282l2.211 2.711A3 3 0 0014 5h-4V2a1 1 0 00-1.7-.954z" clip-rule="evenodd" />
-                        @elseif ($product['icon'] == 'shield-check')
-                        <path fill-rule="evenodd" d="M5.338 2.59a.5.5 0 00-.488.592l1.482 7.412.016.08c.033.164.147.729.54 1.201.392.473.942.868 1.612 1.055.67.187 1.293.137 1.84-.066.547-.203 1.047-.534 1.408-.901.36-.367.618-.787.769-1.209l.016-.08 1.482-7.412a.5.5 0 10-.975-.224l-1.482 7.412a2 2 0 01-.313.57c-.186.186-.38.286-.57.335-.19.05-.405.082-.647.082-.242 0-.457-.032-.647-.082-.19-.05-.384-.15-.57-.335a2 2 0 01-.313-.57l-1.482-7.412a.5.5 0 00-.487-.592z" clip-rule="evenodd" />
-                        @else
-                        <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z" />
-                        @endif
-                    </svg>
+                <div class="w-24 h-24 mx-auto mb-4 transition-transform group-hover:scale-110">
+                    <img
+                        src="{{ asset('images/categories/' . $product['icon']) }}"
+                        alt="{{ $product['name'] }}"
+                        class="w-full h-full object-contain"
+                        onerror="this.onerror=null; this.src='{{ asset('images/categories/default.png') }}';">
                 </div>
                 <h3 class="font-medium text-slate-900 text-sm">{{ $product['name'] }}</h3>
             </div>
@@ -309,17 +299,16 @@
 
         <!-- Tempat Logo Klien -->
         <div class="flex flex-wrap justify-center items-center gap-10 md:gap-16">
-            @foreach(array_slice($clients, 0, 6) as $client)
-            <!-- Efek hover: logo aslinya abu-abu transparan, saat disorot jadi berwarna dan jelas -->
-            <div class="opacity-50 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-300 transform hover:-translate-y-1">
-                @if(isset($client['logo']))
-                <!-- Jika ada file logo, tampilkan gambar -->
+            @foreach($clients as $client)
+            <div class="opacity-50 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-300 transform hover:-translate-y-1 flex items-center justify-center">
+                @if(!empty($client['logo']))
                 <img src="{{ asset('images/clients/' . $client['logo']) }}"
                     alt="Logo {{ $client['name'] }}"
                     class="h-10 md:h-12 w-auto object-contain">
                 @else
-                <!-- Jika belum ada file logo, kembali ke teks (sebagai cadangan) -->
-                <span class="text-lg font-bold text-slate-800">{{ $client['name'] }}</span>
+                <span class="text-xs font-bold text-slate-600 tracking-wider text-center uppercase border border-slate-300 px-3 py-1.5 rounded bg-slate-100/80 shadow-sm max-w-[150px] truncate">
+                    {{ $client['name'] }}
+                </span>
                 @endif
             </div>
             @endforeach

@@ -11,3 +11,6 @@ Route::get('/hubungi-kami', [PageController::class, 'contact'])->name('contact')
 
 // PERBAIKAN DI SINI: Pastikan nama rutenya adalah 'inquiry.store'
 Route::post('/hubungi-kami', [PageController::class, 'storeInquiry'])->name('inquiry.store');
+
+// Route untuk memproses form penawaran dan lempar ke WhatsApp
+Route::post('/kirim-penawaran', [PageController::class, 'kirimWhatsApp'])->name('kirim.penawaran');
